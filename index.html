@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fatou Tabah — Portfolio | Réseaux Informatiques, Administration &amp; Développement</title>
+  <meta
+    name="description"
+    content="Portfolio de présentation d'entretien de Fatou Tabah — Étudiante en Réseaux Informatiques, Administration Systèmes Linux &amp; Windows (pfSense, Postfix/Dovecot/ClamAV, VLAN, OSPF) &amp; Développement."
+  />
+
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='64' y2='64'%3E%3Cstop offset='0%25' stop-color='%232563eb'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-weight='700' font-size='26'%3EFT%3C/text%3E%3C/svg%3E"
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Barre de progression de lecture -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="navbar" id="top">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Accueil - Fatou Tabah">
+        <span class="brand-badge" aria-hidden="true">FT</span>
+        <span class="brand-meta">
+          <strong>Fatou Tabah</strong>
+          <small>Réseaux &amp; Dev</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Navigation principale">
+        <a href="#profil" class="nav-link">Profil</a>
+        <a href="#demo" class="nav-link">Démo Réseau</a>
+        <a href="#competences" class="nav-link">Compétences</a>
+        <a href="#projets" class="nav-link">Projets</a>
+        <a href="#cv" class="nav-link">Mon CV</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button
+          type="button"
+          class="icon-btn"
+          id="themeToggle"
+          aria-label="Basculer entre le thème clair et le thème sombre"
+          title="Changer de thème"
+        >
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+
+        <a href="#cv" class="btn btn-primary btn-nav">Voir mon CV</a>
+
+        <button
+          type="button"
+          class="icon-btn menu-toggle"
+          id="menuToggle"
+          aria-label="Ouvrir le menu"
+          aria-expanded="false"
+          aria-controls="navLinks"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="6" x2="20" y2="6"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="18" x2="20" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero dynamique avec Photo de Profil -->
+    <section class="hero" id="profil">
+      <div class="hero-bg-grid" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            Disponible pour stages &amp; entretiens • Sénégal
+          </div>
+
+          <h1 class="hero-title">
+            Fatou <span class="gradient-text">Tabah</span>
+          </h1>
+
+          <div class="role-rotator" aria-live="polite">
+            <span class="role-prefix">&gt;_</span>
+            <span id="typedRole" class="role-text">Étudiante en Réseaux Informatiques</span>
+            <span class="role-cursor" aria-hidden="true">|</span>
+          </div>
+
+          <p class="hero-subtitle">
+            Spécialisée en <strong>administration systèmes &amp; réseaux</strong> (<strong>Linux Debian</strong>,
+            <strong>pfSense</strong>, <strong>Windows Server</strong>, <strong>PKI/HTTPS</strong>,
+            <strong>messagerie sécurisée</strong>, <strong>VLAN</strong> &amp; <strong>OSPF</strong>) avec une
+            ouverture active vers le <strong>développement web et Python</strong>.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#demo" class="btn btn-primary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+              </svg>
+              Lancer la démo réseau
+            </a>
+            <a href="#projets" class="btn btn-secondary">
+              Voir mes 4 projets
+            </a>
+            <a href="#cv" class="btn btn-secondary">
+              Consulter mon CV
+            </a>
+          </div>
+
+          <!-- Bandeau points clés pour l'entretien -->
+          <div class="hero-stats">
+            <div class="stat-box">
+              <span class="stat-value">Linux &amp; Mail</span>
+              <span class="stat-label">Postfix • Dovecot • ClamAV • PKI</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-value">pfSense &amp; OSPF</span>
+              <span class="stat-label">Windows Server • VLAN • DNS</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-value">Web &amp; Python</span>
+              <span class="stat-label">HTML • CSS • JS • GitHub</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Colonne Photo dynamique -->
+        <div class="hero-visual">
+          <div class="photo-stage">
+            <div class="photo-aura" aria-hidden="true"></div>
+
+            <div class="photo-frame">
+              <!--
+                Pour afficher ta vraie photo :
+                dépose simplement ton image dans le dossier "assets/" sous le nom "photo-fatou.jpg".
+              -->
+              <img
+                src="assets/photo-fatou.jpg"
+                alt="Portrait de Fatou Tabah, étudiante en réseaux informatiques"
+                class="profile-photo"
+                id="profilePhoto"
+                onerror="this.onerror=null;this.src='assets/avatar-placeholder.svg';"
+              />
+              <div class="photo-overlay-bar">
+                <span class="overlay-name">Fatou Tabah</span>
+                <span class="overlay-tag">Admin Réseaux &amp; Dev</span>
+              </div>
+            </div>
+
+            <!-- Badges flottants dynamiques -->
+            <div class="float-badge float-top-left">
+              <span class="badge-icon icon-blue" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+              </span>
+              <div>
+                <strong>pfSense &amp; PKI</strong>
+                <span>Sécurité &amp; HTTPS</span>
+              </div>
+            </div>
+
+            <div class="float-badge float-bottom-right">
+              <span class="badge-icon icon-teal" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                  <path d="m22 7-10 7L2 7"></path>
+                </svg>
+              </span>
+              <div>
+                <strong>Debian • Mail</strong>
+                <span>Postfix • ClamAV • MX</span>
+              </div>
+            </div>
+
+            <div class="float-badge float-mid-right">
+              <span class="badge-icon icon-indigo" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+              </span>
+              <div>
+                <strong>VLAN • OSPF • Dev</strong>
+                <span>Réseau &amp; Code</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section Démo Interactive Spéciale Entretien -->
+    <section class="section section-dark-band" id="demo">
+      <div class="container">
+        <div class="section-head section-head-row">
+          <div>
+            <span class="eyebrow eyebrow-light">Support d’entretien interactif</span>
+            <h2 class="section-title title-light">Démonstration de mes architectures réseau</h2>
+            <p class="section-desc desc-light">
+              Sélectionne un de mes 3 labs et clique sur « Lancer la simulation » pour illustrer en
+              direct le fonctionnement technique devant un recruteur.
+            </p>
+          </div>
+
+          <div class="demo-tabs" role="tablist" aria-label="Choisir une architecture à simuler">
+            <button type="button" class="demo-tab active" data-demo="mail" role="tab" aria-selected="true">
+              1. Messagerie Linux &amp; ClamAV
+            </button>
+            <button type="button" class="demo-tab" data-demo="pfsense" role="tab" aria-selected="false">
+              2. pfSense ↔ Windows Server
+            </button>
+            <button type="button" class="demo-tab" data-demo="ospf" role="tab" aria-selected="false">
+              3. Multi-VLAN &amp; OSPF
+            </button>
+          </div>
+        </div>
+
+        <div class="demo-panel">
+          <!-- Scène visuelle animée -->
+          <div class="demo-stage" id="demoStage">
+            <div class="sim-nodes" id="simNodes"></div>
+
+            <div class="sim-controls">
+              <button type="button" class="btn btn-primary" id="runSimBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                </svg>
+                Lancer la simulation
+              </button>
+              <button type="button" class="btn btn-ghost-light" id="runFailSimBtn">
+                Simuler un virus EICAR
+              </button>
+              <button type="button" class="btn btn-ghost-light" id="resetSimBtn">
+                Réinitialiser
+              </button>
+            </div>
+          </div>
+
+          <!-- Journal technique en direct -->
+          <div class="demo-console" aria-live="polite">
+            <div class="console-bar">
+              <span class="console-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="console-title" id="consoleTitle">journal@server.lpri.net:~</span>
+              <span class="console-status" id="consoleStatus">Prêt</span>
+            </div>
+            <div class="console-body" id="consoleBody">
+              <p class="log-line log-muted">&gt; Sélectionnez une simulation pour visualiser chaque étape du flux réseau.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section Compétences Dynamique -->
+    <section class="section" id="competences">
+      <div class="container">
+        <div class="section-head section-head-row">
+          <div>
+            <span class="eyebrow">Compétences</span>
+            <h2 class="section-title">Double culture : Administration Systèmes/Réseaux &amp; Dev</h2>
+            <p class="section-desc">
+              Des compétences pratiques validées en laboratoire Linux, Windows et routage, complétées par le développement web et Python.
+            </p>
+          </div>
+
+          <div class="filter-group" role="tablist" aria-label="Filtrer les compétences">
+            <button type="button" class="skill-filter active" data-skill-cat="all" role="tab" aria-selected="true">Toutes</button>
+            <button type="button" class="skill-filter" data-skill-cat="admin" role="tab" aria-selected="false">Systèmes &amp; Sécurité</button>
+            <button type="button" class="skill-filter" data-skill-cat="reseau" role="tab" aria-selected="false">Réseaux &amp; DNS</button>
+            <button type="button" class="skill-filter" data-skill-cat="dev" role="tab" aria-selected="false">Développement</button>
+          </div>
+        </div>
+
+        <div class="skills-grid" id="skillsGrid">
+          <!-- Linux & Messagerie -->
+          <article class="card skill-tile reveal" data-skill-cat="admin">
+            <div class="skill-tile-top">
+              <span class="tile-badge badge-blue">Systèmes Linux</span>
+              <span class="skill-status">Déployé en lab</span>
+            </div>
+            <h3>Messagerie Linux &amp; Antivirus</h3>
+            <p>Déploiement Debian 13 complet : <strong>Postfix</strong> (SMTP/TLS), <strong>Dovecot</strong> (IMAP), <strong>Roundcube</strong>, <strong>Amavis + ClamAV</strong> (test EICAR validé).</p>
+            <div class="progress-track" aria-label="Niveau pratique">
+              <div class="progress-fill fill-blue" style="--target: 86%;"></div>
+            </div>
+          </article>
+
+          <!-- PKI & HTTPS -->
+          <article class="card skill-tile reveal" data-skill-cat="admin">
+            <div class="skill-tile-top">
+              <span class="tile-badge badge-blue">Sécurité &amp; Web</span>
+              <span class="skill-status">Déployé en lab</span>
+            </div>
+            <h3>PKI OpenSSL &amp; Apache HTTPS</h3>
+            <p>Création d’Autorité de Certification locale (CA), génération de certificats SAN avec OpenSSL, configuration TLS Apache2 et déploiement CA sur Windows.</p>
+            <div class="progress-track" aria-label="Niveau pratique">
+              <div class="progress-fill fill-blue" style="--target: 84%;"></div>
+            </div>
+          </article>
+
+          <!-- pfSense & Windows Server -->
+          <article class="card skill-tile reveal" data-skill-cat="admin">
+            <div class="skill-tile-top">
+              <span class="tile-badge badge-blue">Admin &amp; Sécurité</span>
+              <span class="skill-status">Pratiqué en projet</span>
+            </div>
+            <h3>pfSense &amp; Windows Server</h3>
+            <p>Configuration de pare-feu pfSense relié à Windows Server pour imposer l’authentification des utilisateurs avant l’accès réseau.</p>
+            <div class="progress-track" aria-label="Niveau pratique">
+              <div class="progress-fill fill-blue" style="--target: 82%;"></div>
+            </div>
+          </article>
+
+          <!-- VLAN & OSPF -->
+          <article class="card skill-tile reveal" data-skill-cat="reseau">
+            <div class="skill-tile-top">
+              <span class="tile-badge badge-teal">Réseaux &amp; Routage</span>
+              <span class="skill-status">Cœur de formation</span>
+            </div>
+            <h3>VLAN, Inter-VLAN &amp; OSPF</h3>
+            <p>Segmentation logique des réseaux locaux, liens Trunk 802.1Q, routage inter-VLAN et routage dynamique OSPF.</p>
+            <div class="progress-track" aria-label="Niveau pratique">
+              <div class="progress-fill fill-teal" style="--target: 86%;"></div>
+            </div>
+          </article>
+
+          <!-- BIND9 & DNS -->
+          <article class="card skill-tile reveal" data-skill-cat="reseau">
+            <div class="skill-tile-top">
+              <span class="tile-badge badge-teal">Services Réseau</span>
+              <span class="skill-status">Déployé en lab</span>
+            </div>
+            <h3>DNS BIND9 &amp; Multi-Domaines</h3>
+            <p>Gestion de zones DNS directes, enregistrements A/MX multi-domaines (`lpri.net`, `groupeasy.test`) et diagnostic (`dig`, `named-checkzone`).</p>
+            <div class="progress-track" aria-label="Niveau pratique">
+              <div class="progress-fill fill-teal" style="--target: 80%;"></div>
+            </div>
+          </article>
+
+          <!-- Développement -->
+          <article class="card skill-tile reveal" data-skill-cat="dev">
+            <div class="skill-tile-top">
+              <span class="tile-badge badge-indigo">Développement</span>
+              <span class="skill-status">Bases actives</span>
+            </div>
+            <h3>HTML5, CSS3, JS, Python &amp; Git</h3>
+            <p>Création d’interfaces web responsives, bases Python pour évoluer vers l’automatisation, et versionnement Git/GitHub.</p>
+            <div class="progress-track" aria-label="Niveau pratique">
+              <div class="progress-fill fill-indigo" style="--target: 65%;"></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section Projets (Études de cas Entretien) -->
+    <section class="section section-alt" id="projets">
+      <div class="container">
+        <div class="section-head section-head-row">
+          <div>
+            <span class="eyebrow">Réalisations</span>
+            <h2 class="section-title">Études de cas à présenter en entretien</h2>
+            <p class="section-desc">
+              Clique sur « Ouvrir l’étude de cas » pour afficher l’architecture, les pannes résolues et les points clés d’entretien.
+            </p>
+          </div>
+
+          <div class="filter-group" role="tablist" aria-label="Filtrer les projets">
+            <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">Tous (4)</button>
+            <button type="button" class="filter-btn" data-filter="reseau" role="tab" aria-selected="false">Systèmes &amp; Réseaux</button>
+            <button type="button" class="filter-btn" data-filter="dev" role="tab" aria-selected="false">Développement</button>
+          </div>
+        </div>
+
+        <div class="projects-grid projects-grid-2">
+          <!-- Projet 1 : Infrastructure Messagerie Linux + PKI + Multi-Domaines -->
+          <article class="card project-card reveal" data-category="reseau">
+            <div class="project-banner banner-blue">
+              <span class="project-pill">Projet Phare • Linux &amp; Sécurité</span>
+              <div class="banner-graphic" aria-hidden="true">
+                <span class="node-chip">CA OpenSSL</span>
+                <span class="node-arrow">→</span>
+                <span class="node-chip node-main">Postfix + ClamAV</span>
+                <span class="node-arrow">→</span>
+                <span class="node-chip">BIND MX (2 domaines)</span>
+              </div>
+            </div>
+
+            <div class="project-body">
+              <span class="project-meta">Debian 13 • Infrastructure Multi-Serveurs</span>
+              <h3>Messagerie Sécurisée, PKI/HTTPS &amp; Inter-Domaines</h3>
+              <p>
+                Déploiement complet sur 2 serveurs Debian : autorité de certification locale
+                <strong>OpenSSL</strong> + <strong>Apache HTTPS</strong>, serveur mail
+                <strong>Postfix / Dovecot / Roundcube</strong>, antivirus <strong>ClamAV/Amavis</strong>
+                et échanges inter-domaines <code>lpri.net</code> ↔ <code>groupeasy.test</code> via <strong>BIND9</strong>.
+              </p>
+
+              <ul class="mini-checks">
+                <li>Cadenas HTTPS validé sous Windows 10 via CA interne</li>
+                <li>Blocage virus EICAR confirmé &amp; quarantaine + alerte</li>
+                <li>Livraison SMTP inter-serveurs avec double scan ClamAV</li>
+              </ul>
+
+              <div class="tag-row">
+                <span class="tag tag-blue">Debian 13</span>
+                <span class="tag tag-blue">OpenSSL / PKI</span>
+                <span class="tag tag-teal">Postfix / Dovecot</span>
+                <span class="tag tag-teal">ClamAV / BIND9</span>
+              </div>
+
+              <div class="project-actions">
+                <button type="button" class="btn-link" data-project-id="mail-pki">
+                  Ouvrir l’étude de cas →
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Projet 2 : pfSense + Windows Server -->
+          <article class="card project-card reveal" data-category="reseau">
+            <div class="project-banner banner-slate">
+              <span class="project-pill">Administration &amp; Sécurité</span>
+              <div class="banner-graphic" aria-hidden="true">
+                <span class="node-chip">Client</span>
+                <span class="node-arrow">→</span>
+                <span class="node-chip node-main">pfSense</span>
+                <span class="node-arrow">↔</span>
+                <span class="node-chip">Windows Server</span>
+              </div>
+            </div>
+
+            <div class="project-body">
+              <span class="project-meta">Projet académique • Contrôle d’accès</span>
+              <h3>Pare-feu pfSense lié à Windows Server</h3>
+              <p>
+                Sécurisation d’un réseau local en obligeant chaque utilisateur à s’authentifier sur
+                le pare-feu <strong>pfSense</strong> via son compte <strong>Windows Server</strong>
+                avant d’obtenir l’accès au réseau.
+              </p>
+
+              <ul class="mini-checks">
+                <li>Filtrage strict des accès non authentifiés</li>
+                <li>Centralisation des comptes sur Windows Server</li>
+              </ul>
+
+              <div class="tag-row">
+                <span class="tag tag-blue">pfSense</span>
+                <span class="tag tag-blue">Windows Server</span>
+                <span class="tag tag-teal">Authentification</span>
+              </div>
+
+              <div class="project-actions">
+                <button type="button" class="btn-link" data-project-id="pfsense">
+                  Ouvrir l’étude de cas →
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Projet 3 : VLAN & OSPF -->
+          <article class="card project-card reveal" data-category="reseau">
+            <div class="project-banner banner-teal">
+              <span class="project-pill">Réseaux &amp; Routage</span>
+              <div class="banner-graphic" aria-hidden="true">
+                <span class="node-chip">VLAN 10/20</span>
+                <span class="node-arrow">→</span>
+                <span class="node-chip node-main">Inter-VLAN</span>
+                <span class="node-arrow">→</span>
+                <span class="node-chip">OSPF Area 0</span>
+              </div>
+            </div>
+
+            <div class="project-body">
+              <span class="project-meta">Projet académique • Infrastructure</span>
+              <h3>Architecture Multi-VLAN &amp; Routage OSPF</h3>
+              <p>
+                Découpage d’un réseau en plusieurs <strong>VLAN</strong>, routage inter-VLAN et
+                interconnexion dynamique des routeurs grâce au protocole <strong>OSPF</strong>.
+              </p>
+
+              <ul class="mini-checks">
+                <li>Isolation du trafic par département</li>
+                <li>Convergence automatique des routes OSPF</li>
+              </ul>
+
+              <div class="tag-row">
+                <span class="tag tag-teal">VLAN</span>
+                <span class="tag tag-teal">Inter-VLAN</span>
+                <span class="tag tag-blue">OSPF</span>
+              </div>
+
+              <div class="project-actions">
+                <button type="button" class="btn-link" data-project-id="vlan-ospf">
+                  Ouvrir l’étude de cas →
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Projet 4 : Timbi Moto -->
+          <article class="card project-card reveal" data-category="dev">
+            <div class="project-banner banner-indigo">
+              <span class="project-pill">Développement Web</span>
+              <div class="banner-graphic" aria-hidden="true">
+                <span class="node-chip">Passager</span>
+                <span class="node-arrow">↔</span>
+                <span class="node-chip node-main">Timbi Moto</span>
+                <span class="node-arrow">↔</span>
+                <span class="node-chip">Motard</span>
+              </div>
+            </div>
+
+            <div class="project-body">
+              <span class="project-meta">Projet Web • Application Responsive</span>
+              <h3>Timbi Moto — Plateforme de Taxi-Moto</h3>
+              <p>
+                Application web interactive complète (radar, carte SVG, tarifs, suivi de course et
+                tableau de bord conducteur) développée en HTML, CSS et JavaScript.
+              </p>
+
+              <ul class="mini-checks">
+                <li>Interface responsive + mode sombre/clair</li>
+                <li>Code publié et versionné sur GitHub</li>
+              </ul>
+
+              <div class="tag-row">
+                <span class="tag tag-indigo">HTML5 / CSS3</span>
+                <span class="tag tag-indigo">JavaScript</span>
+                <span class="tag tag-blue">GitHub</span>
+              </div>
+
+              <div class="project-actions">
+                <button type="button" class="btn-link" data-project-id="timbi-moto">
+                  Ouvrir l’étude de cas →
+                </button>
+                <a
+                  href="https://github.com/Fatoumata307/timbi"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-link btn-link-muted"
+                >
+                  GitHub ↗
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section Mon CV (Captures cliquables en plein écran) -->
+    <section class="section" id="cv">
+      <div class="container">
+        <div class="section-head section-head-row">
+          <div>
+            <span class="eyebrow">Curriculum Vitae</span>
+            <h2 class="section-title">Aperçu de mon CV</h2>
+            <p class="section-desc">
+              Clique sur la capture pour l’afficher en grand format pendant l’entretien ou télécharge la version PDF.
+            </p>
+          </div>
+
+          <div class="cv-head-actions">
+            <button type="button" class="btn btn-primary btn-sm" id="zoomCvBtn">
+              Agrandir le CV
+            </button>
+            <a href="assets/CV-Fatou-Tabah.pdf" download class="btn btn-secondary btn-sm">
+              Télécharger en PDF
+            </a>
+          </div>
+        </div>
+
+        <div class="cv-layout">
+          <!-- Aperçu principal (Page 1 + Page 2 automatique si présente) -->
+          <div class="cv-gallery" id="cvGallery">
+            <figure class="card cv-card reveal">
+              <button
+                type="button"
+                class="cv-zoom-trigger"
+                data-cv-src="assets/cv-page-1.png"
+                aria-label="Agrandir la page 1 du CV de Fatou Tabah"
+              >
+                <img
+                  src="assets/cv-page-1.png"
+                  alt="Capture du CV de Fatou Tabah — Page 1"
+                  class="cv-img"
+                  id="cvImg1"
+                  onerror="if(!this.dataset.triedJpg){this.dataset.triedJpg='1';this.src='assets/cv-page-1.jpg';}else{this.onerror=null;this.src='assets/cv-placeholder.svg';}"
+                />
+                <span class="cv-zoom-hint">Cliquer pour agrandir</span>
+              </button>
+              <figcaption class="cv-caption">
+                <strong>CV — Fatou Tabah</strong>
+                <span>Page 1</span>
+              </figcaption>
+            </figure>
+
+            <!-- Page 2 affichée automatiquement uniquement si assets/cv-page-2.png ou .jpg existe -->
+            <figure class="card cv-card reveal is-hidden" id="cvCard2">
+              <button
+                type="button"
+                class="cv-zoom-trigger"
+                data-cv-src="assets/cv-page-2.png"
+                aria-label="Agrandir la page 2 du CV de Fatou Tabah"
+              >
+                <img
+                  src="assets/cv-page-2.png"
+                  alt="Capture du CV de Fatou Tabah — Page 2"
+                  class="cv-img"
+                  id="cvImg2"
+                />
+                <span class="cv-zoom-hint">Cliquer pour agrandir</span>
+              </button>
+              <figcaption class="cv-caption">
+                <strong>CV — Fatou Tabah</strong>
+                <span>Page 2</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Synthèse rapide à côté du CV pour l'entretien -->
+          <aside class="cv-sidebar">
+            <div class="card value-card reveal">
+              <span class="value-num">01</span>
+              <h3>Profil Réseau + Linux + Code</h3>
+              <p>
+                Capable d’installer et dépanner des services critiques sous <strong>Debian Linux</strong>
+                (Apache HTTPS, Postfix, Dovecot, ClamAV, BIND9) comme des environnements
+                <strong>Windows Server / pfSense / VLAN / OSPF</strong>.
+              </p>
+            </div>
+
+            <div class="card value-card reveal">
+              <span class="value-num">02</span>
+              <h3>Méthode de dépannage réelle</h3>
+              <p>
+                Habituée à lire les journaux (<code>journalctl</code>, logs Dovecot/Postfix/Amavis),
+                diagnostiquer les pannes réseau (<code>dig</code>, <code>openssl s_client</code>)
+                et documenter les solutions.
+              </p>
+            </div>
+
+            <div class="card value-card reveal">
+              <span class="value-num">03</span>
+              <h3>Prête pour un stage</h3>
+              <p>
+                Curieuse, rigoureuse et motivée pour contribuer rapidement au sein d’une équipe
+                d’administration systèmes, réseaux ou développement.
+              </p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section Contact -->
+    <section class="section section-alt" id="contact">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Contact</span>
+          <h2 class="section-title">Restons en contact après l’entretien</h2>
+          <p class="section-desc">
+            Disponible pour un stage en administration systèmes &amp; réseaux, un projet collaboratif ou un échange technique.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-stack">
+            <div class="card contact-card">
+              <span class="contact-label">Email direct</span>
+              <a href="mailto:fatouma02diao@gmail.com" class="contact-email" id="emailDisplay">
+                fatouma02diao@gmail.com
+              </a>
+              <div class="contact-btn-row">
+                <button type="button" class="btn btn-primary btn-sm" id="copyEmailBtn">
+                  Copier l’email
+                </button>
+                <a href="mailto:fatouma02diao@gmail.com" class="btn btn-secondary btn-sm">
+                  Écrire un mail
+                </a>
+              </div>
+            </div>
+
+            <div class="card contact-card">
+              <span class="contact-label">Liens utiles</span>
+              <ul class="contact-list">
+                <li>
+                  <span>GitHub</span>
+                  <a href="https://github.com/Fatoumata307" target="_blank" rel="noopener noreferrer">
+                    github.com/Fatoumata307 ↗
+                  </a>
+                </li>
+                <li>
+                  <span>LinkedIn</span>
+                  <!-- Remplace #contact par l'URL de ton profil LinkedIn -->
+                  <a href="#contact" title="Ajoute ton lien LinkedIn dans index.html">
+                    Fatou Tabah (lien à ajouter)
+                  </a>
+                </li>
+                <li>
+                  <span>Domaine</span>
+                  <strong>Réseaux, Admin &amp; Dev</strong>
+                </li>
+                <li>
+                  <span>Localisation</span>
+                  <strong>Sénégal</strong>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <form class="card contact-form" id="contactForm" novalidate>
+            <h3>Envoyer un message rapide</h3>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="senderName">Nom complet</label>
+                <input type="text" id="senderName" name="name" placeholder="Ex. Amadou Ndiaye" required />
+              </div>
+
+              <div class="form-group">
+                <label for="senderEmail">Votre email</label>
+                <input type="email" id="senderEmail" name="email" placeholder="amadou@entreprise.sn" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="senderSubject">Objet</label>
+              <input type="text" id="senderSubject" name="subject" placeholder="Entretien / Stage Administration Réseaux" required />
+            </div>
+
+            <div class="form-group">
+              <label for="senderMessage">Message</label>
+              <textarea id="senderMessage" name="message" rows="4" placeholder="Votre message..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">
+              Envoyer à fatouma02diao@gmail.com
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© <span id="year">2026</span> <strong>Fatou Tabah</strong> — Portfolio Réseaux Informatiques, Administration &amp; Développement.</p>
+      <a href="#top" class="back-top">Retour en haut ↑</a>
+    </div>
+  </footer>
+
+  <!-- Modale Étude de Cas -->
+  <div class="modal-backdrop" id="projectModal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <span class="modal-eyebrow" id="modalCategory">Catégorie</span>
+          <h3 class="modal-title" id="modalTitle">Titre</h3>
+        </div>
+        <button type="button" class="icon-btn" id="modalClose" aria-label="Fermer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-block">
+          <h4>Problématique &amp; Objectif</h4>
+          <p id="modalSummary"></p>
+        </div>
+
+        <div class="modal-block">
+          <h4>Réalisation technique</h4>
+          <ul id="modalHighlights"></ul>
+        </div>
+
+        <div class="modal-block">
+          <h4>Ce que je peux expliquer en entretien</h4>
+          <p id="modalPitch" class="modal-pitch"></p>
+        </div>
+
+        <div class="modal-block">
+          <h4>Technologies &amp; Protocoles</h4>
+          <div class="tag-row" id="modalTags"></div>
+        </div>
+      </div>
+
+      <div class="modal-footer" id="modalFooter"></div>
+    </div>
+  </div>
+
+  <!-- Lightbox Plein Écran pour les captures du CV -->
+  <div class="modal-backdrop" id="cvLightbox" hidden role="dialog" aria-modal="true" aria-label="Aperçu agrandi du CV">
+    <div class="lightbox-dialog">
+      <div class="lightbox-bar">
+        <strong>CV — Fatou Tabah</strong>
+        <button type="button" class="icon-btn" id="cvLightboxClose" aria-label="Fermer l'aperçu du CV">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="lightbox-body">
+        <img src="" alt="CV agrandi de Fatou Tabah" id="cvLightboxImg" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
