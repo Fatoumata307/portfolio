@@ -32,6 +32,6 @@
   <circle cx="200" cy="158" r="56" fill="url(#silhouette)" opacity="0.92"/>
   <path d="M98 378 C98 292 142 252 200 252 C258 252 302 292 302 378 L302 440 L98 440 Z" fill="url(#silhouette)" opacity="0.92"/>
 
-  <rect x="116" y="346" width="168" height="36" rx="18" fill="#0f172a" fill-opacity="0.72" stroke="#38bdf8" stroke-opacity="0.45"/>
-  <text x="200" y="369" text-anchor="middle" fill="#f8fafc" font-family="Inter, Segoe UI, sans-serif" font-size="13" font-weight="600" letter-spacing="0.06em">FATOU TABAH</text>
+  <rect x="96" y="346" width="208" height="36" rx="18" fill="#0f172a" fill-opacity="0.72" stroke="#38bdf8" stroke-opacity="0.45"/>
+  <text x="200" y="369" text-anchor="middle" fill="#f8fafc" font-family="Inter, Segoe UI, sans-serif" font-size="13" font-weight="600" letter-spacing="0.06em">FATOUMATA BAH</text>
 </svg>

@@ -1,8 +1,8 @@
 /* ==========================================================================
-   Portfolio Fatou Tabah — Dynamisme, Simulateur Réseau, CV Lightbox & Modales
+   Portfolio Fatoumata BAH — Dynamisme, Simulateur Réseau, CV & Modales
    ========================================================================== */
 
-const EMAIL_ADDRESS = "fatouma02diao@gmail.com";
+const EMAIL_ADDRESS = "fatima2005bah@gmail.com";
 
 // 1. Barre de progression au défilement
 const scrollProgress = document.getElementById("scrollProgress");
@@ -16,10 +16,10 @@ window.addEventListener("scroll", () => {
 
 // 2. Effet dynamique de rôle
 const roles = [
-  "Étudiante en Réseaux Informatiques",
-  "Admin Linux : Messagerie, PKI/HTTPS & ClamAV",
-  "Sécurité pfSense & Windows Server",
-  "Routage VLAN, OSPF & Développement Web"
+  "Étudiante en Réseaux Informatiques — ISI Dakar",
+  "Sécurité : pfSense + CrowdSec & Active Directory 2022",
+  "Admin Linux : Debian, Ubuntu, Rocky & Asterisk VoIP TLS",
+  "Routage : VLAN, STP, EtherChannel, OSPF & Dev Web/Python"
 ];
 
 const typedRole = document.getElementById("typedRole");
@@ -39,7 +39,7 @@ function tickRole() {
       setTimeout(tickRole, 2200);
       return;
     }
-    setTimeout(tickRole, 45);
+    setTimeout(tickRole, 42);
   } else {
     charIdx--;
     typedRole.textContent = current.slice(0, charIdx);
@@ -49,7 +49,7 @@ function tickRole() {
       setTimeout(tickRole, 320);
       return;
     }
-    setTimeout(tickRole, 24);
+    setTimeout(tickRole, 22);
   }
 }
 setTimeout(() => {
@@ -129,7 +129,7 @@ if ("IntersectionObserver" in window && revealItems.length) {
         }
       });
     },
-    { threshold: 0.12 }
+    { threshold: 0.1 }
   );
   revealItems.forEach((el) => revealObserver.observe(el));
 } else {
@@ -138,6 +138,28 @@ if ("IntersectionObserver" in window && revealItems.length) {
 
 // 6. Simulateur Interactif d'Architectures Réseau (3 labs réels)
 const SIMULATIONS = {
+  pfsense: {
+    title: "journal@pfsense-crowdsec:~",
+    failLabel: "Simuler une attaque / refus",
+    nodes: [
+      { step: "1", title: "Poste Client", sub: "IP DHCP + DNS" },
+      { step: "2", title: "pfSense + CrowdSec", sub: "Portail captif + IPS" },
+      { step: "3", title: "Active Directory", sub: "Win Server 2022 (LDAP)" },
+      { step: "4", title: "Accès & GPO", sub: "Session autorisée" }
+    ],
+    successSteps: [
+      { idx: 0, type: "info", log: "[CLIENT] Bail DHCP obtenu, demande d'accès web interceptée sur le LAN." },
+      { idx: 1, type: "info", log: "[PFSENSE] Redirection vers le portail captif + analyse comportementale CrowdSec OK." },
+      { idx: 2, type: "info", log: "[AD-2022] Authentification LDAP/AAA validée par le contrôleur de domaine." },
+      { idx: 3, type: "ok", log: "[AUTORISÉ] Accès réseau ouvert et stratégies GPO appliquées au poste." }
+    ],
+    failSteps: [
+      { idx: 0, type: "info", log: "[CLIENT] Multiples tentatives de connexion suspectes détectées..." },
+      { idx: 1, type: "err", log: "[CROWDSEC] Comportement malveillant détecté : décision de bannissement IP !" },
+      { idx: 2, type: "err", log: "[AD-2022] Authentification LDAP/AAA rejetée (identifiants invalides)." },
+      { idx: 3, type: "err", log: "[BLOQUÉ] Pare-feu pfSense bloque immédiatement l'hôte sur l'interface LAN." }
+    ]
+  },
   mail: {
     title: "journal@server.lpri.net:~",
     failLabel: "Simuler un virus EICAR",
@@ -148,65 +170,43 @@ const SIMULATIONS = {
       { step: "4", title: "Serveur 2 / Maildir", sub: "Livraison & Dovecot" }
     ],
     successSteps: [
-      { idx: 0, type: "info", log: "[POSTFIX A] Email reçu en HTTPS/Roundcube vers etudiant@groupeasy.test." },
+      { idx: 0, type: "info", log: "[POSTFIX A] Email envoyé en HTTPS/Roundcube vers etudiant@groupeasy.test." },
       { idx: 1, type: "info", log: "[AMAVIS/CLAMAV] Analyse antivirus effectuée : Passed CLEAN (port 10024 → 10025)." },
       { idx: 2, type: "info", log: "[BIND9 DNS] Résolution MX groupeasy.test → mail2.groupeasy.test (192.168.10.2)." },
       { idx: 3, type: "ok", log: "[POSTFIX B] Double scan ClamAV OK → livré dans /home/etudiant/Maildir/new/ !" }
     ],
     failSteps: [
-      { idx: 0, type: "info", log: "[POSTFIX A] Email entrant contenant la pièce jointe test EICAR (69 octets)..." },
+      { idx: 0, type: "info", log: "[POSTFIX A] Email entrant contenant la signature test EICAR (69 octets)..." },
       { idx: 1, type: "err", log: "[AMAVIS/CLAMAV] ALERTE : Blocked INFECTED (Eicar-Signature) {DiscardedInbound, Quarantined} !" },
-      { idx: 2, type: "err", log: "[SÉCURITÉ] Relais SMTP interrompu : le virus n'atteint jamais le destinataire." },
+      { idx: 2, type: "err", log: "[SÉCURITÉ] Relais SMTP stoppé : le virus n'atteint jamais la boîte destinataire." },
       { idx: 3, type: "ok", log: "[POSTMASTER] Alerte VIRUS envoyée automatiquement à l'administrateur dans Roundcube." }
-    ]
-  },
-  pfsense: {
-    title: "journal@pfsense-auth:~",
-    failLabel: "Simuler un accès refusé",
-    nodes: [
-      { step: "1", title: "Poste Utilisateur", sub: "Demande d'accès LAN" },
-      { step: "2", title: "Pare-feu pfSense", sub: "Portail d'identification" },
-      { step: "3", title: "Windows Server", sub: "Vérification compte" },
-      { step: "4", title: "Accès Réseau", sub: "Règle autorisée / bloquée" }
-    ],
-    successSteps: [
-      { idx: 0, type: "info", log: "[CLIENT] Tentative de connexion réseau depuis 192.168.10.24..." },
-      { idx: 1, type: "info", log: "[PFSENSE] Trafic intercepté : authentification utilisateur requise." },
-      { idx: 2, type: "info", log: "[WIN-SRV] Vérification des identifiants auprès de Windows Server..." },
-      { idx: 3, type: "ok", log: "[AUTORISÉ] Identité validée : session pfSense ouverte et accès accordé." }
-    ],
-    failSteps: [
-      { idx: 0, type: "info", log: "[CLIENT] Tentative de connexion depuis un compte inconnu..." },
-      { idx: 1, type: "info", log: "[PFSENSE] Demande transmise pour contrôle d'identité." },
-      { idx: 2, type: "err", log: "[WIN-SRV] Échec d'authentification : compte introuvable ou mot de passe invalide." },
-      { idx: 3, type: "err", log: "[BLOQUÉ] Pare-feu pfSense maintient le blocage d'accès au réseau." }
     ]
   },
   ospf: {
     title: "router@ospf-area0:~",
     failLabel: "Simuler une coupure de lien",
     nodes: [
-      { step: "1", title: "VLAN 10", sub: "192.168.10.0/24" },
-      { step: "2", title: "Switch Trunk", sub: "Tag 802.1Q" },
+      { step: "1", title: "VLAN 10", sub: "Accès & STP OK" },
+      { step: "2", title: "EtherChannel", sub: "Trunk agrégé 802.1Q" },
       { step: "3", title: "Routeur R1 → R2", sub: "OSPF Area 0" },
       { step: "4", title: "VLAN 20", sub: "192.168.20.0/24" }
     ],
     successSteps: [
       { idx: 0, type: "info", log: "[VLAN 10] Paquet envoyé vers un poste du VLAN 20 (192.168.20.15)." },
-      { idx: 1, type: "info", log: "[TRUNK] Trame étiquetée 802.1Q acheminée vers la passerelle." },
+      { idx: 1, type: "info", log: "[ETHERCHANNEL] Trame taguée 802.1Q transmise sur le lien agrégé sans boucle STP." },
       { idx: 2, type: "info", log: "[OSPF] Table de routage consultée : meilleur chemin Area 0 sélectionné." },
       { idx: 3, type: "ok", log: "[LIVRÉ] Routage inter-VLAN réussi, réponse ICMP reçue en 2 ms." }
     ],
     failSteps: [
-      { idx: 0, type: "info", log: "[VLAN 10] Envoi de paquets vers 192.168.20.15..." },
-      { idx: 1, type: "info", log: "[TRUNK] Acheminement vers R1 opérationnel." },
-      { idx: 2, type: "err", log: "[OSPF] Alerte : lien primaire tombé — recalcul SPF vers la route de secours..." },
-      { idx: 3, type: "ok", log: "[CONVERGENCE] Route alternative activée automatiquement par OSPF !" }
+      { idx: 0, type: "info", log: "[VLAN 10] Trafic continu vers 192.168.20.15..." },
+      { idx: 1, type: "info", log: "[ETHERCHANNEL] Un câble du faisceau tombe : bascule transparente sur le lien actif." },
+      { idx: 2, type: "err", log: "[OSPF] Lien primaire R1-R2 coupé : recalcul SPF vers le chemin de secours..." },
+      { idx: 3, type: "ok", log: "[CONVERGENCE] Route de secours activée automatiquement par OSPF !" }
     ]
   }
 };
 
-let activeDemo = "mail";
+let activeDemo = "pfsense";
 let simTimers = [];
 
 const simNodesEl = document.getElementById("simNodes");
@@ -305,7 +305,7 @@ if (runSimBtn) runSimBtn.addEventListener("click", () => playSimulation("success
 if (runFailSimBtn) runFailSimBtn.addEventListener("click", () => playSimulation("fail"));
 if (resetSimBtn) resetSimBtn.addEventListener("click", () => renderDemo(activeDemo));
 
-renderDemo("mail");
+renderDemo("pfsense");
 
 // 7. Filtres de compétences
 const skillFilters = document.querySelectorAll(".skill-filter");
@@ -350,70 +350,92 @@ filterButtons.forEach((btn) => {
 
 // 9. Modale Études de Cas (Optimisée Entretien)
 const PROJECTS = {
+  pfsense: {
+    category: "Juin – Juil. 2026 • Sécurité Réseau & Active Directory",
+    title: "Portail Captif pfSense + CrowdSec & Windows Server 2022",
+    summary:
+      "Sécuriser l'accès d'un réseau d'entreprise en combinant un pare-feu pfSense doté d'un portail captif et de la protection CrowdSec avec un annuaire Active Directory sous Windows Server 2022.",
+    highlights: [
+      "Déploiement de pfSense + CrowdSec avec portail captif et authentification centralisée LDAP/AAA.",
+      "Intégration à Active Directory (Windows Server 2022) : contrôleurs de domaine et stratégies de groupe (GPO).",
+      "Configuration des services réseau essentiels (DHCP, DNS) et des règles de filtrage pare-feu.",
+      "Tests de bout en bout : identification obligatoire des utilisateurs avant tout accès réseau."
+    ],
+    pitch:
+      "En entretien, je peux expliquer comment le portail captif pfSense interroge Active Directory via LDAP/AAA, l'apport de CrowdSec contre les attaques réseau, et le rôle des GPO sur le domaine.",
+    tags: [
+      { label: "pfSense", tone: "tag-blue" },
+      { label: "CrowdSec", tone: "tag-blue" },
+      { label: "Windows Server 2022", tone: "tag-teal" },
+      { label: "Active Directory / GPO", tone: "tag-teal" },
+      { label: "LDAP / AAA / DHCP / DNS", tone: "tag-indigo" }
+    ],
+    link: null
+  },
   "mail-pki": {
-    category: "Projet Phare • Debian 13, PKI, Messagerie & Antivirus",
+    category: "Linux Debian 13 • PKI, Messagerie & Antivirus",
     title: "Messagerie Sécurisée, PKI/HTTPS & Inter-Domaines",
     summary:
       "Déploiement complet en laboratoire VMware (Debian 13 + client Windows 10) d'une infrastructure web HTTPS avec PKI interne et d'une messagerie d'entreprise sécurisée fonctionnant sur deux serveurs et deux domaines distincts (lpri.net et groupeasy.test).",
     highlights: [
       "Création d'une Autorité de Certification interne (OpenSSL), certificats serveur avec SAN, HTTPS Apache2 et import de la CA sur Windows 10 (certutil).",
-      "Installation et configuration complète de Postfix (SMTP/TLS/Maildir), Dovecot 2.4 (IMAP), Roundcube (Webmail HTTPS) et BIND9 (zones DNS & enregistrements MX).",
-      "Intégration antivirus Amavis + ClamAV sur les ports 10024/10025, validée par le blocage et la mise en quarantaine d'un fichier test EICAR avec alerte postmaster.",
+      "Configuration complète de Postfix (SMTP/TLS/Maildir), Dovecot 2.4 (IMAP), Roundcube (Webmail HTTPS) et BIND9 (zones DNS & enregistrements MX).",
+      "Intégration antivirus Amavis + ClamAV (ports 10024/10025), validée par le blocage et la mise en quarantaine d'un fichier test EICAR avec alerte postmaster.",
       "Clonage d'un second serveur (192.168.10.2, mail2.groupeasy.test), ajout de la zone MX dans BIND9 et validation de l'envoi SMTP inter-domaines avec double scan ClamAV.",
-      "Dépannages résolus : conflit VirtualHost Apache (default-ssl), ordre FQDN dans /etc/hosts, surcharge mbox/Maildir (10-mail.conf) et paramètre username_domain de Roundcube."
+      "Dépannages résolus : conflit VirtualHost Apache (default-ssl), ordre FQDN /etc/hosts, surcharge mbox/Maildir (10-mail.conf) et paramètre username_domain Roundcube."
     ],
     pitch:
-      "En entretien, je peux montrer comment chaque brique communique (DNS MX → Postfix → Amavis/ClamAV → Maildir → Dovecot → Roundcube) et expliquer concrètement les pannes réelles que j'ai diagnostiquées via les logs.",
+      "En entretien, je peux retracer tout le parcours d'un email (DNS MX → Postfix → Amavis/ClamAV → Maildir → Dovecot → Roundcube) et détailler les vrais bugs résolus à l'aide des journaux système.",
     tags: [
       { label: "Debian 13", tone: "tag-blue" },
       { label: "OpenSSL / PKI", tone: "tag-blue" },
       { label: "Apache HTTPS", tone: "tag-blue" },
       { label: "Postfix / Dovecot", tone: "tag-teal" },
-      { label: "Roundcube", tone: "tag-teal" },
-      { label: "ClamAV / Amavis", tone: "tag-teal" },
+      { label: "Roundcube / ClamAV", tone: "tag-teal" },
       { label: "BIND9 DNS", tone: "tag-indigo" }
     ],
     link: null
   },
-  pfsense: {
-    category: "Projet scolaire • Administration & Sécurité Réseau",
-    title: "Pare-feu pfSense & Authentification Windows Server",
+  "asterisk-linux": {
+    category: "2025 – 2026 • Administration Linux & VoIP",
+    title: "Serveurs Ubuntu / Rocky Linux & VoIP Asterisk TLS",
     summary:
-      "Empêcher tout accès non contrôlé au réseau local en déployant un pare-feu pfSense relié à un serveur Windows afin d'authentifier chaque utilisateur avant de lui ouvrir l'accès.",
+      "Déploiement et administration d'une infrastructure multi-services sous VMware combinant serveurs web/bases de données et téléphonie sur IP sécurisée.",
     highlights: [
-      "Configuration réseau du pare-feu pfSense (WAN/LAN) et mise en place des règles de filtrage.",
-      "Déploiement et liaison avec Windows Server hébergeant les comptes utilisateurs.",
-      "Activation de l'authentification obligatoire avant toute connexion au réseau.",
-      "Validation complète : refus automatique sans compte valide et ouverture de session après identification."
+      "Administration de serveurs Ubuntu et Rocky Linux dans un environnement virtualisé VMware.",
+      "Configuration réseau, déploiement de bases de données (MySQL / phpMyAdmin) et personnalisation web (Apache / Nginx).",
+      "Installation et configuration d'un serveur de téléphonie IP Asterisk.",
+      "Sécurisation et chiffrement des appels téléphoniques grâce au protocole TLS."
     ],
     pitch:
-      "En entretien, je peux expliquer le rôle exact de pfSense face au serveur Windows, comment l'utilisateur est authentifié avant d'accéder au réseau, et comment vérifier les règles de filtrage.",
+      "En entretien, je peux expliquer la différence d'administration entre Ubuntu (Debian) et Rocky Linux (Red Hat), ainsi que l'intérêt du chiffrement TLS pour protéger la signalisation VoIP sur Asterisk.",
     tags: [
-      { label: "pfSense", tone: "tag-blue" },
-      { label: "Windows Server", tone: "tag-blue" },
-      { label: "Authentification", tone: "tag-teal" },
-      { label: "Sécurité réseau", tone: "tag-teal" }
+      { label: "Ubuntu & Rocky Linux", tone: "tag-teal" },
+      { label: "VMware", tone: "tag-teal" },
+      { label: "Asterisk VoIP", tone: "tag-blue" },
+      { label: "TLS", tone: "tag-blue" },
+      { label: "Apache / Nginx / MySQL", tone: "tag-indigo" }
     ],
     link: null
   },
   "vlan-ospf": {
-    category: "Projet scolaire • Réseaux & Routage",
-    title: "Architecture Multi-VLAN & Routage Dynamique OSPF",
+    category: "2024 – 2026 • Commutation, Routage & LAN",
+    title: "Architecture Multi-VLAN, STP, EtherChannel & OSPF",
     summary:
-      "Concevoir un réseau d'entreprise proprement segmenté par services (VLAN) tout en assurant une communication fiable et dynamique entre plusieurs routeurs via OSPF.",
+      "Conception de réseaux locaux fiables et redondants (VLAN, STP, EtherChannel, routage inter-VLAN et OSPF) ainsi que mise en place de réseaux poste à poste sous Windows 11.",
     highlights: [
-      "Création et affectation des VLAN sur les commutateurs pour cloisonner les domaines de diffusion.",
-      "Configuration des liens Trunk et mise en œuvre du routage inter-VLAN.",
-      "Configuration du protocole OSPF pour partager automatiquement les routes entre les routeurs.",
-      "Vérification de la connectivité de bout en bout et lecture des tables de routage."
+      "Segmentation logique par VLAN et mise en œuvre du routage inter-VLAN.",
+      "Prévention des boucles de niveau 2 (STP) et agrégation de liens physiques (EtherChannel).",
+      "Déploiement du protocole de routage dynamique OSPF pour automatiser les échanges de routes.",
+      "Mise en place d'un réseau poste à poste Windows 11 et partage de données par câble RJ45."
     ],
     pitch:
-      "En entretien, je peux détailler l'intérêt de segmenter avec des VLAN, la différence entre un port Access et un lien Trunk, et comment OSPF choisit la meilleure route.",
+      "En entretien, je peux détailler le fonctionnement des VLAN/Trunk 802.1Q, comment STP et EtherChannel assurent disponibilité et bande passante, et comment OSPF converge en cas de panne.",
     tags: [
-      { label: "VLAN", tone: "tag-teal" },
-      { label: "Inter-VLAN", tone: "tag-teal" },
+      { label: "VLAN / Inter-VLAN", tone: "tag-teal" },
+      { label: "STP / EtherChannel", tone: "tag-teal" },
       { label: "OSPF", tone: "tag-blue" },
-      { label: "IPv4 / Sous-réseaux", tone: "tag-blue" }
+      { label: "Windows 11 / RJ45", tone: "tag-blue" }
     ],
     link: null
   },
@@ -426,10 +448,10 @@ const PROJECTS = {
       "Développement en HTML5, CSS3 et JavaScript pur, sans dépendance lourde.",
       "Radar interactif, carte vectorielle SVG cliquable, calcul de tarifs et suivi par étapes.",
       "Tableau de bord conducteur synchronisé et mode clair/sombre.",
-      "Versionnement du code avec Git et publication en ligne."
+      "Versionnement du code avec Git et publication sur GitHub."
     ],
     pitch:
-      "En entretien, ce projet montre ma capacité à passer de la théorie à une vraie application web fonctionnelle, structurée et publiée sur GitHub.",
+      "En entretien, ce projet prouve qu'au-delà de l'administration réseau, je sais aussi concevoir, coder et publier une vraie application web fonctionnelle.",
     tags: [
       { label: "HTML5", tone: "tag-indigo" },
       { label: "CSS3", tone: "tag-indigo" },
@@ -523,79 +545,17 @@ if (modal) {
   });
 }
 
-// 10. Aperçu CV & Lightbox Plein Écran (supporte 1 ou 2 captures automatiquement)
-const cvCard2 = document.getElementById("cvCard2");
-const cvImg1 = document.getElementById("cvImg1");
-const cvImg2 = document.getElementById("cvImg2");
-const cvLightbox = document.getElementById("cvLightbox");
-const cvLightboxImg = document.getElementById("cvLightboxImg");
-const cvLightboxClose = document.getElementById("cvLightboxClose");
-const zoomCvBtn = document.getElementById("zoomCvBtn");
-
-// Affiche automatiquement la page 2 du CV si assets/cv-page-2.png ou .jpg existe
-if (cvImg2 && cvCard2) {
-  cvImg2.addEventListener("load", () => {
-    cvCard2.classList.remove("is-hidden");
-    cvCard2.classList.add("is-visible");
-  });
-  cvImg2.addEventListener("error", () => {
-    if (!cvImg2.dataset.triedJpg) {
-      cvImg2.dataset.triedJpg = "1";
-      cvImg2.src = "assets/cv-page-2.jpg";
-    } else {
-      cvCard2.classList.add("is-hidden");
-    }
-  });
-}
-
-function openCvLightbox(src) {
-  if (!cvLightbox || !cvLightboxImg) return;
-  lastFocusedEl = document.activeElement;
-  cvLightboxImg.src = src;
-  cvLightbox.hidden = false;
-  document.body.style.overflow = "hidden";
-  cvLightboxClose.focus();
-}
-
-function closeCvLightbox() {
-  if (!cvLightbox || cvLightbox.hidden) return;
-  cvLightbox.hidden = true;
-  document.body.style.overflow = "";
-  if (lastFocusedEl && typeof lastFocusedEl.focus === "function") {
-    lastFocusedEl.focus();
-  }
-}
-
-document.querySelectorAll(".cv-zoom-trigger").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    const img = btn.querySelector("img");
-    if (img && img.currentSrc) {
-      openCvLightbox(img.currentSrc);
-    } else if (img) {
-      openCvLightbox(img.src);
-    }
-  });
-});
-
-if (zoomCvBtn && cvImg1) {
-  zoomCvBtn.addEventListener("click", () => {
-    openCvLightbox(cvImg1.currentSrc || cvImg1.src);
-  });
-}
-
-if (cvLightboxClose) cvLightboxClose.addEventListener("click", closeCvLightbox);
-if (cvLightbox) {
-  cvLightbox.addEventListener("click", (e) => {
-    if (e.target === cvLightbox) closeCvLightbox();
-  });
-}
-
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") {
-    closeProjectModal();
-    closeCvLightbox();
-  }
+  if (e.key === "Escape") closeProjectModal();
 });
+
+// 10. Bouton Imprimer / Exporter le CV en PDF
+const printCvBtn = document.getElementById("printCvBtn");
+if (printCvBtn) {
+  printCvBtn.addEventListener("click", () => {
+    window.print();
+  });
+}
 
 // 11. Toast, Copie d'email & Formulaire
 const toastEl = document.getElementById("toast");
@@ -639,7 +599,7 @@ if (contactForm) {
 
     const mailSubject = encodeURIComponent(`[Portfolio Entretien] ${subject}`);
     const mailBody = encodeURIComponent(
-      `Bonjour Fatou,\n\nNom : ${name}\nEmail : ${email}\n\n${message}`
+      `Bonjour Fatoumata,\n\nNom : ${name}\nEmail : ${email}\n\n${message}`
     );
 
     window.location.href = `mailto:${EMAIL_ADDRESS}?subject=${mailSubject}&body=${mailBody}`;

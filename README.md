@@ -1,24 +1,18 @@
-# Portfolio d'Entretien — Fatou Tabah
+# Portfolio d'Entretien — Fatoumata BAH
 
-Portfolio personnel conçu pour présenter en entretien le profil de **Fatou Tabah** (Réseaux Informatiques, Administration Systèmes Linux/Windows & Développement).
+Portfolio personnel de **Fatoumata BAH**, étudiante en **Licence 3 Réseaux Informatiques** à l'**Institut Supérieur d'Informatique (ISI) — Dakar, Sénégal**.
 
-## Ajouter ta photo et les captures de ton CV
+## Contenu du portfolio
 
-Place simplement tes fichiers dans `C:\Users\HP\Desktop\portfolio\assets\` avec ces noms exacts :
+- **Profil & Certifications Cisco** : IT Essentials, Linux Unhatched, Introduction to Networks.
+- **Démo interactive d'entretien** (3 labs réels) :
+  1. Portail captif **pfSense + CrowdSec** & **Active Directory (Windows Server 2022)**
+  2. Messagerie Linux Debian 13 (**Postfix / Dovecot / Roundcube / ClamAV / BIND9 MX**)
+  3. Commutation & Routage (**VLAN / STP / EtherChannel / OSPF**)
+- **5 Études de cas détaillées** (Sécurité pfSense/CrowdSec/AD, Messagerie & PKI Debian 13, Serveurs Ubuntu/Rocky + Asterisk VoIP TLS, Commutation/OSPF/Windows 11, et Timbi Moto).
+- **CV complet intégré** et exportable proprement en PDF en 1 clic.
 
-1. **Ta photo de profil** : `assets/photo-fatou.jpg`
-2. **La capture de ton CV (Page 1)** : `assets/cv-page-1.png` *(ou `cv-page-1.jpg`)*
-3. **Si ton CV a 2 pages (optionnel)** : `assets/cv-page-2.png` *(ou `cv-page-2.jpg` — s'affiche automatiquement dès que le fichier est présent)*
-4. **Ton CV en PDF pour le bouton Télécharger (optionnel)** : `assets/CV-Fatou-Tabah.pdf`
+## Ajouter ta photo de profil
 
-Puis actualise `index.html` dans ton navigateur (F5).
-
-## Ouvrir le portfolio
-
-Double-clique sur `index.html` dans `C:\Users\HP\Desktop\portfolio\`.
-
-## Déployer gratuitement (hors Vercel)
-
-- **Cloudflare Pages** : crée un dépôt GitHub dédié à ce dossier `portfolio`, connecte-le sur [pages.cloudflare.com](https://pages.cloudflare.com/) (Build command vide, dossier `/`).
-- **GitHub Pages** : pousse ce dossier dans un dépôt GitHub → **Settings → Pages → Branch `main` / `(root)`**.
-- **Netlify** : glisse-dépose directement le dossier `portfolio` sur [app.netlify.com/drop](https://app.netlify.com/drop).
+1. Copie ta photo dans `C:\Users\HP\Desktop\portfolio\assets\photo-fatou.jpg`.
+2. Pousse la mise à jour sur GitHub : ton site en ligne s'actualise automatiquement.
