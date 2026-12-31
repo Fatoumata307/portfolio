@@ -115,8 +115,8 @@
 
           <p class="hero-subtitle">
             Étudiante motivée et rigoureuse en <strong>Licence 3 Réseaux Informatiques</strong> à l’ISI Dakar,
-            en recherche de <strong>stage</strong>. Je déploie et sécurise des infrastructures
-            <strong>Linux &amp; Windows Server 2022</strong> (<strong>pfSense + CrowdSec</strong>,
+            en recherche de <strong>stage</strong>. Je déploie, sécurise et supervise des infrastructures
+            <strong>Linux &amp; Windows Server 2022</strong> (<strong>Zabbix 7.0 LTS</strong>, <strong>pfSense + CrowdSec</strong>,
             <strong>Active Directory</strong>, <strong>Asterisk VoIP TLS</strong>, <strong>Postfix/ClamAV/PKI</strong>,
             <strong>VLAN/OSPF/STP</strong>) tout en développant en <strong>Web, PHP et Python</strong>.
           </p>
@@ -129,7 +129,7 @@
               Lancer la démo réseau
             </a>
             <a href="#projets" class="btn btn-secondary">
-              Voir mes 5 projets
+              Voir mes 6 projets
             </a>
             <a href="#cv" class="btn btn-secondary">
               Consulter mon CV
@@ -219,7 +219,7 @@
             <span class="eyebrow eyebrow-light">Support d’entretien interactif</span>
             <h2 class="section-title title-light">Démonstration de mes architectures réseau</h2>
             <p class="section-desc desc-light">
-              Sélectionne un de mes 3 labs réels et clique sur « Lancer la simulation » pour illustrer
+              Sélectionne un de mes 4 labs réels et clique sur « Lancer la simulation » pour illustrer
               en direct leur fonctionnement devant un recruteur.
             </p>
           </div>
@@ -233,6 +233,9 @@
             </button>
             <button type="button" class="demo-tab" data-demo="ospf" role="tab" aria-selected="false">
               3. VLAN, STP &amp; OSPF
+            </button>
+            <button type="button" class="demo-tab" data-demo="zabbix" role="tab" aria-selected="false">
+              4. Zabbix 7.0 &amp; Telegram
             </button>
           </div>
         </div>
@@ -331,16 +334,16 @@
             </div>
           </article>
 
-          <!-- Linux & Virtualisation -->
+          <!-- Linux, Supervision & Virtualisation -->
           <article class="card skill-tile reveal" data-skill-cat="admin">
             <div class="skill-tile-top">
-              <span class="tile-badge badge-blue">Linux &amp; Virtualisation</span>
-              <span class="skill-status">VMware Labs</span>
+              <span class="tile-badge badge-blue">Linux &amp; Supervision</span>
+              <span class="skill-status">VMware &amp; Zabbix</span>
             </div>
-            <h3>Debian, Ubuntu, Rocky Linux &amp; VMware</h3>
-            <p>Administration de serveurs Linux, virtualisation d’architectures multi-machines sous VMware et environnements client/serveur.</p>
+            <h3>Ubuntu, Debian, Rocky, Zabbix 7.0 &amp; UFW</h3>
+            <p>Administration Linux (systemd, Netplan/nmcli, UFW), virtualisation VMware et supervision temps réel Zabbix 7.0 LTS + PostgreSQL + Telegram.</p>
             <div class="progress-track" aria-label="Niveau pratique">
-              <div class="progress-fill fill-blue" style="--target: 84%;"></div>
+              <div class="progress-fill fill-blue" style="--target: 86%;"></div>
             </div>
           </article>
 
@@ -386,13 +389,64 @@
           </div>
 
           <div class="filter-group" role="tablist" aria-label="Filtrer les projets">
-            <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">Tous (5)</button>
+            <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">Tous (6)</button>
             <button type="button" class="filter-btn" data-filter="reseau" role="tab" aria-selected="false">Systèmes &amp; Réseaux</button>
             <button type="button" class="filter-btn" data-filter="dev" role="tab" aria-selected="false">Développement</button>
           </div>
         </div>
 
         <div class="projects-grid projects-grid-2">
+          <!-- Projet Personnel : Supervision Réseau & Serveurs Linux (Zabbix 7.0 LTS) -->
+          <article class="card project-card reveal" data-category="reseau">
+            <div class="project-banner banner-blue">
+              <span class="project-pill">Projet Personnel • Zabbix 7.0 &amp; Telegram</span>
+              <div class="banner-graphic" aria-hidden="true">
+                <span class="node-chip">srv-web (Nginx/SSL)</span>
+                <span class="node-arrow">↔</span>
+                <span class="node-chip node-main">Zabbix 7.0 + PGSQL</span>
+                <span class="node-arrow">→</span>
+                <span class="node-chip">Alertes Telegram</span>
+              </div>
+            </div>
+
+            <div class="project-body">
+              <span class="project-meta">Projet Personnel • Admin Linux, Supervision &amp; Alerting</span>
+              <h3>Supervision Réseau &amp; Serveurs Linux (Zabbix 7.0 LTS)</h3>
+              <p>
+                Déploiement personnel sous VMware d’un serveur <strong>Zabbix 7.0 LTS + PostgreSQL + Nginx</strong>
+                supervisant un serveur web <strong>Ubuntu 24.04 HTTPS/SSL</strong> (84 métriques actives, UFW durci)
+                avec <strong>alerting temps réel Telegram</strong> validé par simulation de panne.
+              </p>
+
+              <ul class="mini-checks">
+                <li>IP statiques (nmcli &amp; Netplan), OpenSSL X.509 et pare-feu UFW par IP source</li>
+                <li>Suivi CPU/RAM/Disque, Ping ICMP, certificat SSL et scénario web HTTP 200</li>
+                <li>Alertes automatiques Telegram (Problem &amp; Resolved en 3m 30s)</li>
+              </ul>
+
+              <div class="tag-row">
+                <span class="tag tag-blue">Zabbix 7.0 LTS</span>
+                <span class="tag tag-blue">PostgreSQL</span>
+                <span class="tag tag-teal">Ubuntu 24.04 / UFW</span>
+                <span class="tag tag-teal">Nginx / SSL / Telegram</span>
+              </div>
+
+              <div class="project-actions">
+                <button type="button" class="btn-link" data-project-id="zabbix-monitoring">
+                  Ouvrir l’étude de cas →
+                </button>
+                <a
+                  href="https://github.com/Fatoumata307/lab-supervision-zabbix"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-link btn-link-muted"
+                >
+                  Voir sur GitHub ↗
+                </a>
+              </div>
+            </div>
+          </article>
+
           <!-- Projet 1 : Portail captif pfSense + CrowdSec + AD 2022 -->
           <article class="card project-card reveal" data-category="reseau">
             <div class="project-banner banner-blue">
@@ -565,7 +619,7 @@
           </article>
 
           <!-- Projet 5 : Timbi Moto -->
-          <article class="card project-card project-card-wide reveal" data-category="dev">
+          <article class="card project-card reveal" data-category="dev">
             <div class="project-banner banner-indigo">
               <span class="project-pill">Développement Web • GitHub</span>
               <div class="banner-graphic" aria-hidden="true">
@@ -681,6 +735,18 @@
                   <h4 class="cv-heading">Expériences &amp; Projets Pratiques</h4>
 
                   <div class="cv-entry">
+                    <span class="cv-date">2026<br /><small>Projet personnel</small></span>
+                    <div>
+                      <strong>Supervision Réseau &amp; Serveurs Linux — Zabbix 7.0 LTS (VMware)</strong>
+                      <ul class="cv-bullets">
+                        <li>Déploiement complet de <strong>Zabbix 7.0 LTS + PostgreSQL + Nginx</strong> supervisant un serveur cible <strong>Ubuntu 24.04 HTTPS/SSL</strong> (84 métriques actives).</li>
+                        <li>Durcissement réseau et système : IPs statiques (<strong>nmcli</strong> &amp; <strong>Netplan</strong>), certificat <strong>OpenSSL</strong>, pare-feu <strong>UFW</strong> avec filtrage par IP source sur le port agent 10050.</li>
+                        <li>Supervision CPU/RAM/Disque, Ping ICMP, expiration SSL, scénario web HTTP et <strong>alerting temps réel Telegram</strong> validé par simulation de panne Nginx (Problem / Resolved).</li>
+                      </ul>
+                    </div>
+                  </div>
+
+                  <div class="cv-entry">
                     <span class="cv-date">2025 – 2026<br /><small>Juin – Juil. 2026</small></span>
                     <div>
                       <strong>Portail captif &amp; sécurisation d’infrastructure</strong>
@@ -743,11 +809,11 @@
                     </li>
                     <li>
                       <strong>Sécurité &amp; Services :</strong>
-                      pfSense, CrowdSec, LDAP/AAA, OpenSSL/PKI, Asterisk (TLS), Postfix, Dovecot, ClamAV
+                      Zabbix 7.0 LTS, UFW, pfSense, CrowdSec, LDAP/AAA, OpenSSL/PKI, Asterisk (TLS), Postfix, Dovecot, ClamAV
                     </li>
                     <li>
                       <strong>Web, BDD &amp; Code :</strong>
-                      Apache, Nginx, MySQL, phpMyAdmin, PHP, Python, HTML/CSS/JS
+                      Apache, Nginx, PostgreSQL, MySQL, phpMyAdmin, PHP, Python, HTML/CSS/JS
                     </li>
                   </ul>
                 </div>

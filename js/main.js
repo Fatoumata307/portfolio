@@ -17,6 +17,7 @@ window.addEventListener("scroll", () => {
 // 2. Effet dynamique de rôle
 const roles = [
   "Étudiante en Réseaux Informatiques — ISI Dakar",
+  "Supervision : Zabbix 7.0 LTS, PostgreSQL & Alerting Telegram",
   "Sécurité : pfSense + CrowdSec & Active Directory 2022",
   "Admin Linux : Debian, Ubuntu, Rocky & Asterisk VoIP TLS",
   "Routage : VLAN, STP, EtherChannel, OSPF & Dev Web/Python"
@@ -203,6 +204,28 @@ const SIMULATIONS = {
       { idx: 2, type: "err", log: "[OSPF] Lien primaire R1-R2 coupé : recalcul SPF vers le chemin de secours..." },
       { idx: 3, type: "ok", log: "[CONVERGENCE] Route de secours activée automatiquement par OSPF !" }
     ]
+  },
+  zabbix: {
+    title: "etudiant@srv-zabbix:~",
+    failLabel: "Simuler une panne Nginx",
+    nodes: [
+      { step: "1", title: "srv-web (Nginx)", sub: "192.168.155.20 • SSL" },
+      { step: "2", title: "Zabbix Agent 2", sub: "Port 10050 (UFW strict)" },
+      { step: "3", title: "Zabbix 7.0 + PGSQL", sub: "192.168.155.10 • 84 items" },
+      { step: "4", title: "Bot Telegram", sub: "Alerte temps réel" }
+    ],
+    successSteps: [
+      { idx: 0, type: "info", log: "[SRV-WEB] Nginx HTTP/HTTPS actif (certificat X.509 valide 30j) — ICMP Ping OK (0,5 ms)." },
+      { idx: 1, type: "info", log: "[AGENT 2] Collecte sécurisée depuis 192.168.155.10 uniquement : CPU, RAM, Disque, SSL." },
+      { idx: 2, type: "info", log: "[ZABBIX 7.0] Scénario web HTTP 200 + 'Statut : OK' validé ; 84 métriques archivées en PostgreSQL." },
+      { idx: 3, type: "ok", log: "[NOMINAL] Tous les indicateurs sont au vert sur le tableau de bord Zabbix." }
+    ],
+    failSteps: [
+      { idx: 0, type: "err", log: "[SRV-WEB] Incident : sudo systemctl stop nginx — port 80/443 indisponible (Ping ICMP reste OK)." },
+      { idx: 1, type: "info", log: "[ZABBIX 7.0] Échec du scénario web 'Site Web Nginx' (vérification toutes les 30 s)." },
+      { idx: 2, type: "err", log: "[TRIGGER HIGH] Incident ID 99 ouvert : 'Site Web Nginx INDISPONIBLE sur srv-web'." },
+      { idx: 3, type: "ok", log: "[TELEGRAM] Alerte 'Problem' envoyée → systemctl start nginx → notification 'Resolved in 3m 30s' !" }
+    ]
   }
 };
 
@@ -350,6 +373,33 @@ filterButtons.forEach((btn) => {
 
 // 9. Modale Études de Cas (Optimisée Entretien)
 const PROJECTS = {
+  "zabbix-monitoring": {
+    category: "Projet Personnel • Administration Linux & Supervision",
+    title: "Supervision Réseau & Serveurs Linux (Zabbix 7.0 LTS)",
+    summary:
+      "Conception et déploiement d'une infrastructure complète de supervision d'entreprise sous VMware (Ubuntu 24.04 LTS) : un serveur Zabbix 7.0 LTS avec PostgreSQL et Nginx surveillant un serveur web cible sécurisé en HTTPS/SSL, avec alertes automatiques en temps réel sur Telegram.",
+    highlights: [
+      "Configuration réseau statique hors plage DHCP VMware avec nmcli (srv-zabbix : 192.168.155.10) et Netplan YAML chmod 600 (srv-web : 192.168.155.20).",
+      "Durcissement système : OpenSSH, certificat SSL/TLS X.509 OpenSSL sur Nginx (HTTP 80 + HTTPS 443) et pare-feu UFW restreignant le port agent 10050 à la seule IP de srv-zabbix.",
+      "Déploiement Zabbix 7.0 LTS + PostgreSQL 16 (stockage des configurations, métriques et historique d'incidents) + Zabbix Agent 2 (84 métriques actives).",
+      "Double supervision interne/externe : CPU, RAM, stockage, Ping ICMP (fping), validité/expiration du certificat SSL, et scénario web HTTP 200 vérifiant le contenu ('Statut : OK') toutes les 30s.",
+      "Alerting Telegram via Webhook officiel validé par simulation d'incident réel (systemctl stop nginx → alerte 'Problem' ID 99 → redémarrage → notification 'Resolved in 3m 30s')."
+    ],
+    pitch:
+      "En entretien, je peux expliquer la différence entre supervision réseau (Ping ICMP), applicative (scénario web HTTP/SSL) et système (Agent 2), le rôle de PostgreSQL pour l'historique/SLA, et montrer mes captures réelles d'alertes Telegram.",
+    tags: [
+      { label: "Zabbix 7.0 LTS", tone: "tag-blue" },
+      { label: "PostgreSQL", tone: "tag-blue" },
+      { label: "Ubuntu 24.04", tone: "tag-teal" },
+      { label: "UFW / OpenSSL", tone: "tag-teal" },
+      { label: "Nginx / Netplan / nmcli", tone: "tag-indigo" },
+      { label: "Telegram Webhook", tone: "tag-indigo" }
+    ],
+    link: {
+      label: "Voir la doc & configs sur GitHub ↗",
+      url: "https://github.com/Fatoumata307/lab-supervision-zabbix"
+    }
+  },
   pfsense: {
     category: "Juin – Juil. 2026 • Sécurité Réseau & Active Directory",
     title: "Portail Captif pfSense + CrowdSec & Windows Server 2022",
